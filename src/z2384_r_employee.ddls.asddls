@@ -12,7 +12,10 @@
     sizeCategory: #M,
     dataClass: #MASTER
 }
-define view entity z2384_R_Employee as select from z2384employ
+define view entity z2384_R_Employee 
+    as select from z2384employ
+    association [1..1] to Z2384_R_department as _Department
+        on $projection.DepartmentId = _Department.Id
 {
     key employee_id as EmployeeId,
     first_name as FirstName,
@@ -28,5 +31,6 @@ define view entity z2384_R_Employee as select from z2384employ
     created_at as CreatedAt,
     local_last_changed_by as LocalLastChangedBy,
     local_last_changed_at as LocalLastChangedAt,
-    last_changed_at as LastChangedAt
+    last_changed_at as LastChangedAt,
+    _Department
 }
